@@ -92,13 +92,29 @@
   height: 100%;
 }
 
+/* 【修改3】移除原input-field的全局100%宽度，避免和form-input-base冲突 */
 .input-field {
-  width: 100%;
-  padding: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+/* 【核心修改】统一输入框样式，确保提示语完整显示 */
+.form-input-base {
+  height: 80rpx; /* 单行高度，统一菜品名称和步骤输入框 */
+  padding: 0 24rpx; /* 合理内边距，避免文字截断 */
   background-color: #f7f7f7;
   border-radius: 12rpx;
-  margin-bottom: 32rpx;
+  font-size: 28rpx;
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx; /* 菜品名称输入框的间距 */
+}
+
+/* 【修改4】步骤输入框专属样式：限制宽度为单行显示，去掉多余间距 */
+.step-input {
+  flex: 1; /* 自适应剩余空间，但高度是单行 */
+  margin-bottom: 0 !important; /* 覆盖默认的margin-bottom，和步骤布局匹配 */
+  max-width: 500rpx; /* 限制最大宽度，仅够显示一行汉字 */
 }
 
 .tags-container {
@@ -258,18 +274,10 @@
   border: 1rpx dashed #ffc300;
 }
 
-.textarea-field {
-  flex: 1;
-  height: 160rpx;
-  padding: 20rpx;
-  background-color: #f7f7f7;
-  border-radius: 12rpx;
-  width: auto;
-}
-
+/* 【修改5】删除原textarea-field样式（已改为单行input） */
 .step-row-new {
   display: flex;
-  align-items: flex-start;
+  align-items: center; /* 垂直居中 */
   margin-bottom: 24rpx;
 }
 
@@ -277,39 +285,9 @@
   font-size: 32rpx;
   font-weight: bold;
   margin-right: 20rpx;
-  line-height: 80rpx; /* 与输入框高度接近 */
 }
 
-.step-row-new .textarea-field {
+.step-row-new .step-input {
   flex: 1;
-  height: 160rpx;
-  padding: 20rpx;
-  background-color: #f7f7f7;
-  border-radius: 12rpx;
   margin-right: 20rpx;
-}
-
-.step-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20rpx;
-}
-
-.step-image-uploader-new {
-  width: 80rpx;
-  height: 80rpx;
-  background-color: #f7f7f7;
-  border-radius: 12rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 40rpx;
-  color: #999;
-  overflow: hidden;
-}
-
-.step-image-uploader-new image {
-  width: 100%;
-  height: 100%;
 }

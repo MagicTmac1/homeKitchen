@@ -1,0 +1,27 @@
+<view class="page-container">
+  <!-- 当日信息 -->
+  <view class="date-card">
+    <view class="yi-ji-section">
+      <view class="yi-section">
+        <view class="label yi-label">宜</view>
+        <view class="items">
+          <block wx:for="{{dateInfo.yi}}" wx:key="*this">{{item}}</block>
+        </view>
+      </view>
+      <view class="ji-section">
+        <view class="label ji-label">忌</view>
+        <view class="items">
+          <block wx:for="{{dateInfo.ji}}" wx:key="*this">{{item}}</block>
+        </view>
+      </view>
+    </view>
+    <view class="date-section">
+      <view class="day">{{dateInfo.day}}</view>
+      <view class="lunar">{{dateInfo.lunar}}</view>
+      <view class="ganzhi">{{dateInfo.ganzhi}}</view>
+    </view>
+  </view>
+
+  <!-- 点菜按钮 -->
+  <view class="order-btn" bindtap="handleOrder">今日点菜</view>
+</view>

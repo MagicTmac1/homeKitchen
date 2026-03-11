@@ -35,6 +35,6 @@
     <view wx:if="{{searchResult.length === 0 && !loading}}" class="no-result">未找到相关食材</view>
   </scroll-view>
 
-  <!-- 底部确认按钮 -->
+  <!-- 底部悬浮确认按钮 -->
   <view class="footer-confirm-btn" bindtap="handleConfirm">确定</view>
 </view>

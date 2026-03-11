@@ -1,0 +1,99 @@
+.page-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 24rpx;
+  background-color: #f7f7f7;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.date-card {
+  width: 100%;
+  background-color: #2c2c2c;
+  color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  border: 2rpx solid #e8c782;
+}
+
+.yi-ji-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.yi-section, .ji-section {
+  display: flex;
+  align-items: flex-start;
+}
+
+.label {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 32rpx;
+  margin-right: 20rpx;
+}
+
+.yi-label {
+  background-color: #e8c782;
+  color: #2c2c2c;
+}
+
+.ji-label {
+  background-color: #666;
+  color: #fff;
+}
+
+.items {
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #ddd;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20rpx;
+}
+
+.date-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.day {
+  font-size: 100rpx;
+  font-weight: bold;
+  color: #e8c782;
+  line-height: 1;
+}
+
+.lunar {
+  font-size: 28rpx;
+  color: #ddd;
+  margin-top: 10rpx;
+}
+
+.ganzhi {
+  font-size: 24rpx;
+  color: #aaa;
+  margin-top: 10rpx;
+}
+
+.order-btn {
+  width: 80%;
+  height: 90rpx;
+  line-height: 90rpx;
+  text-align: center;
+  background-color: #ffc300;
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: bold;
+  border-radius: 45rpx;
+  margin-top: 60rpx;
+}

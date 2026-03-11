@@ -13,7 +13,8 @@
         <image wx:if="{{cover}}" src="{{cover}}" mode="aspectFill" class="cover-preview"></image>
         <text wx:else>+ 上传菜品封面</text>
       </view>
-      <input class="input-field" placeholder="请输入菜品名称" value="{{title}}" data-field="title" bindinput="handleInput" />
+      <!-- 【修改1】统一输入框class，去掉多余的input-field，仅保留form-input-base保证样式统一 -->
+      <input class="form-input-base" placeholder="请输入菜品名称" value="{{title}}" data-field="title" bindinput="handleInput" />
       <view class="tags-container">
         <block wx:for="{{tags}}" wx:key="*this">
           <view 
@@ -46,14 +47,9 @@
       <block wx:for="{{steps}}" wx:key="index">
         <view class="step-row-new">
           <view class="step-number">{{index + 1}}</view>
-          <textarea class="textarea-field" placeholder="请输入制作步骤..." value="{{item.text}}" data-type="steps" data-index="{{index}}" data-field="text" bindinput="handleDynamicInput"></textarea>
-          <view class="step-actions">
-            <view class="step-image-uploader-new" bindtap="uploadStepImage" data-index="{{index}}">
-              <image wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFill"></image>
-              <text wx:else>+</text>
-            </view>
-            <view class="delete-btn" bindtap="removeDynamicItem" data-type="steps" data-index="{{index}}">×</view>
-          </view>
+          <!-- 【修改2】步骤输入框改为和菜品名称统一的form-input-base，去掉textarea-field，且改为单行输入 -->
+          <input class="form-input-base step-input" placeholder="请输入制作步骤..." value="{{item.text}}" data-type="steps" data-index="{{index}}" data-field="text" bindinput="handleDynamicInput" />
+          <view class="delete-btn" bindtap="removeDynamicItem" data-type="steps" data-index="{{index}}">×</view>
         </view>
       </block>
       <view class="add-btn-row" bindtap="addDynamicItem" data-type="steps">+ 添加步骤</view>

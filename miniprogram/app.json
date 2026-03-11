@@ -4,32 +4,42 @@
     "pages/management/management",
     "pages/add-recipe/add-recipe",
     "pages/select-food/select-food",
-    "pages/recipe-detail/recipe-detail"
+    "pages/recipe-detail/recipe-detail",
+    "pages/today/today"
   ],
   "window": {
-    "backgroundColor": "#F6F6F6",
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#F6F6F6",
-    "navigationBarTitleText": "家庭菜谱",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "Weixin",
     "navigationBarTextStyle": "black"
   },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
   "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#ffc300",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/kitchen/kitchen",
         "text": "我的厨房",
-        "iconPath": "images/icons/home.png",
-        "selectedIconPath": "images/icons/home-active.png"
+        "iconPath": "/images/icons/home.png",
+        "selectedIconPath": "/images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/today/today",
+        "text": "今日",
+        "iconPath": "/images/icons/today-inactive.png",
+        "selectedIconPath": "/images/icons/today-active.png"
       },
       {
         "pagePath": "pages/management/management",
         "text": "管理",
-        "iconPath": "images/icons/usercenter.png",
-        "selectedIconPath": "images/icons/usercenter-active.png"
+        "iconPath": "/images/icons/usercenter.png",
+        "selectedIconPath": "/images/icons/usercenter-active.png"
       }
     ]
   },
-  "sitemapLocation": "sitemap.json",
-  "style": "v2",
-  "lazyCodeLoading": "requiredComponents"
+  "cloud": true
 }
