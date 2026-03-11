@@ -1,0 +1,87 @@
+<view class="page-container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav">
+    <view class="nav-btn cancel" bindtap="handleCancel">取消</view>
+    <view class="nav-title">添加新菜品</view>
+    <view class="nav-btn-placeholder"></view>
+  </view>
+
+  <scroll-view scroll-y class="form-container">
+    <!-- 菜品基本信息 -->
+    <view class="section">
+      <view class="image-uploader" bindtap="uploadCover">
+        <image wx:if="{{cover}}" src="{{cover}}" mode="aspectFill" class="cover-preview"></image>
+        <text wx:else>+ 上传菜品封面</text>
+      </view>
+      <input class="input-field" placeholder="请输入菜品名称" value="{{title}}" data-field="title" bindinput="handleInput" />
+      <view class="tags-container">
+        <block wx:for="{{tags}}" wx:key="*this">
+          <view 
+            class="tag {{selectedTags.includes(item) ? 'active' : ''}}" 
+            bindtap="toggleTag" 
+            data-tag="{{item}}">
+            {{item}}
+            <text wx:if="{{selectedTags.includes(item)}}" class="tag-checkmark">✔</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 所需食材 -->
+    <view class="section">
+      <view class="section-title">所需食材</view>
+      <block wx:for="{{ingredients}}" wx:key="index">
+        <view class="ingredient-row-display">
+          <text class="ingredient-name">{{item.name}}</text>
+          <text class="ingredient-amount">{{item.amount}}</text>
+          <view class="delete-btn" bindtap="removeDynamicItem" data-type="ingredients" data-index="{{index}}">×</view>
+        </view>
+      </block>
+      <view class="add-btn-row" bindtap="navigateToAddFood">+ 添加食材</view>
+    </view>
+
+    <!-- 制作步骤 -->
+    <view class="section">
+      <view class="section-title">制作步骤</view>
+      <block wx:for="{{steps}}" wx:key="index">
+        <view class="step-row-new">
+          <view class="step-number">{{index + 1}}</view>
+          <textarea class="textarea-field" placeholder="请输入制作步骤..." value="{{item.text}}" data-type="steps" data-index="{{index}}" data-field="text" bindinput="handleDynamicInput"></textarea>
+          <view class="step-actions">
+            <view class="step-image-uploader-new" bindtap="uploadStepImage" data-index="{{index}}">
+              <image wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFill"></image>
+              <text wx:else>+</text>
+            </view>
+            <view class="delete-btn" bindtap="removeDynamicItem" data-type="steps" data-index="{{index}}">×</view>
+          </view>
+        </view>
+      </block>
+      <view class="add-btn-row" bindtap="addDynamicItem" data-type="steps">+ 添加步骤</view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部悬浮保存按钮 -->
+  <view class="footer-save-btn" bindtap="handleSave">保存菜品</view>
+
+  <!-- 用量填写弹窗 -->
+  <view class="modal-mask" wx:if="{{showQuantityModal}}">
+    <view class="modal-container">
+      <view class="modal-title">添加 {{currentFood.foodName}}</view>
+      <view class="modal-body">
+        <input class="input-field" type="number" placeholder="填写用量" model:value="{{currentQuantity}}"/>
+        <view class="unit-selector">
+          <block wx:for="{{currentFood.defaultUnit}}" wx:key="*this">
+            <view 
+              class="unit-tag {{currentUnit === item ? 'active' : ''}}"
+              bindtap="selectUnit" 
+              data-unit="{{item}}">{{item}}</view>
+          </block>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel" bindtap="closeQuantityModal">取消</view>
+        <view class="modal-btn confirm" bindtap="confirmIngredient">确认</view>
+      </view>
+    </view>
+  </view>
+</view>

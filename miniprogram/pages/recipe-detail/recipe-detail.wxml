@@ -1,0 +1,44 @@
+<view class="page-container">
+  <view wx:if="{{loading}}" class="loading-state">加载中...</view>
+  <block wx:else>
+    <image class="cover-image" src="{{recipe.cover}}" mode="aspectFill"></image>
+
+    <view class="content-section">
+      <view class="title">{{recipe.title}}</view>
+      <view class="tags-container">
+        <block wx:for="{{recipe.tags}}" wx:key="*this">
+          <view class="tag">{{item}}</view>
+        </block>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="section-title">所需食材</view>
+      <view class="ingredients-grid">
+        <block wx:for="{{recipe.ingredients}}" wx:key="index">
+          <view class="ingredient-grid-item">
+            <image wx:if="{{item.foodImg}}" class="ingredient-img" src="{{item.foodImg}}" mode="aspectFill"></image>
+            <view wx:else class="ingredient-img-placeholder">{{item.name[0]}}</view>
+            <text class="name">{{item.name}}</text>
+            <text class="amount">{{item.amount}}</text>
+          </view>
+        </block>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="section-title">制作步骤</view>
+      <view class="steps-list">
+        <block wx:for="{{recipe.steps}}" wx:key="index">
+          <view class="step-item">
+            <view class="step-number">{{index + 1}}.</view>
+            <view class="step-content">
+              <view class="step-text">{{item.text}}</view>
+              <image wx:if="{{item.img}}" class="step-image" src="{{item.img}}" mode="widthFix"></image>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,40 @@
+<view class="page-container">
+  <!-- 顶部区域 -->
+  <view class="header-section">
+    <picker bindchange="onCategoryChange" value="{{categoryIndex}}" range="{{categories}}">
+      <view class="category-picker">
+        {{selectedCategory}} <text class="dropdown-arrow">▼</text>
+      </view>
+    </picker>
+    <view class="layout-switcher" bindtap="changeLayout">{{layoutColumns}}x{{layoutColumns}}</view>
+    <input class="search-bar" placeholder="搜索食材" bindinput="onSearch"/>
+  </view>
+
+  <!-- 食材列表 -->
+  <scroll-view scroll-y class="grid-scroll-container">
+    <view class="grid-container grid-cols-{{layoutColumns}}">
+      <view 
+        class="food-item {{selectedFood._id === item._id ? 'active' : ''}}"
+        wx:for="{{searchResult}}" 
+        wx:key="_id" 
+        bindtap="selectFood"
+        data-food="{{item}}"
+      >
+        <image 
+          wx:if="{{item.foodImg && !item.imgError}}" 
+          class="food-img" 
+          src="{{item.foodImg}}" 
+          mode="aspectFill" 
+          binderror="onImageError" 
+          data-index="{{index}}"
+        ></image>
+        <view wx:else class="food-img-placeholder">{{item.foodName[0]}}</view>
+        <text class="food-name">{{item.foodName}}</text>
+      </view>
+    </view>
+    <view wx:if="{{searchResult.length === 0 && !loading}}" class="no-result">未找到相关食材</view>
+  </scroll-view>
+
+  <!-- 底部确认按钮 -->
+  <view class="footer-confirm-btn" bindtap="handleConfirm">确定</view>
+</view>

@@ -1,0 +1,46 @@
+<view class="page-container">
+  <view class="top-bar">
+    <view class="add-btn" bindtap="addRecipe">+</view>
+    <picker bindchange="onTagChange" value="{{tagIndex}}" range="{{tags}}">
+      <view class="category-picker">
+        {{selectedTag}} <text class="dropdown-arrow">▼</text>
+      </view>
+    </picker>
+    <view class="layout-switcher" bindtap="changeLayout">{{layoutColumns}}x{{layoutColumns}}</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">加载中...</view>
+
+  <!-- 内容区域 -->
+  <block wx:else>
+    <!-- 空状态 -->
+    <view wx:if="{{recipes.length === 0}}" class="empty-state">
+      <text>暂无菜谱，点击左上角加号创建</text>
+    </view>
+
+    <!-- 列表状态 -->
+    <scroll-view wx:else scroll-y class="recipe-list-container">
+      <view class="recipe-list grid-cols-{{layoutColumns}}">
+        <view 
+          class="recipe-item" 
+          wx:for="{{recipes}}" 
+          wx:key="_id" 
+          bindtap="navigateToDetail"
+          data-id="{{item._id}}"
+          hover-class="recipe-item-hover"
+        >
+          <image class="recipe-cover" src="{{item.cover}}" mode="aspectFill"></image>
+          <view class="recipe-info">
+            <view class="recipe-title">{{item.title}}</view>
+            <view class="recipe-tags">
+              <block wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">
+                <text class="recipe-tag">{{tag}}</text>
+              </block>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </block>
+</view>

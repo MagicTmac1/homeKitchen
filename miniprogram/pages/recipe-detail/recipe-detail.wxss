@@ -1,0 +1,125 @@
+.page-container {
+  background-color: #fff;
+  min-height: 100vh;
+}
+
+.loading-state {
+  text-align: center;
+  padding-top: 200rpx;
+  color: #999;
+}
+
+.cover-image {
+  width: 100%;
+  height: 450rpx;
+}
+
+.content-section {
+  padding: 32rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 32rpx;
+}
+
+.tag {
+  background-color: #f0f0f0;
+  color: #555;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: #eee;
+  margin: 32rpx 0;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+}
+
+.ingredients-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30rpx 20rpx; /* 行间距30rpx，列间距20rpx */
+}
+
+.ingredient-grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140rpx; /* 固定宽度 */
+}
+
+.ingredient-img, .ingredient-img-placeholder {
+  width: 120rpx; /* 60px */
+  height: 120rpx; /* 60px */
+  border-radius: 50%;
+  margin-bottom: 16rpx;
+}
+
+.ingredient-img-placeholder {
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50rpx;
+  color: #ccc;
+}
+
+.ingredient-grid-item .name {
+  font-size: 28rpx;
+  font-weight: bold;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ingredient-grid-item .amount {
+  font-size: 24rpx;
+  color: #999;
+  width: 100%;
+  text-align: center;
+}
+
+.steps-list {
+  line-height: 1.8;
+}
+
+.step-item {
+  display: flex;
+  margin-bottom: 40rpx;
+}
+
+.step-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-right: 16rpx;
+  color: #ffc300;
+}
+
+.step-text {
+  font-size: 30rpx;
+  margin-bottom: 16rpx;
+}
+
+.step-image {
+  width: 100%;
+  border-radius: 12rpx;
+}

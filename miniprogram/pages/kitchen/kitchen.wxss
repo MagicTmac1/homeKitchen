@@ -1,0 +1,122 @@
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  background-color: #f7f7f7;
+  padding-top: 100rpx; /* 为顶部操作栏留出空间 */
+}
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 10rpx 24rpx;
+  background-color: #f7f7f7;
+  z-index: 10;
+}
+
+.add-btn {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #ffc300;
+  color: white;
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.category-picker {
+  font-size: 28rpx;
+}
+
+.dropdown-arrow {
+  margin-left: 10rpx;
+  color: #999;
+}
+
+.layout-switcher {
+  margin-left: auto; /* 靠右对齐 */
+  background-color: #f0f0f0;
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+}
+
+.loading-state,
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 100rpx);
+  color: #999;
+}
+
+.recipe-list-container {
+  height: calc(100vh - 100rpx);
+  padding: 0 24rpx;
+}
+
+.recipe-list {
+  display: grid;
+  gap: 24rpx; /* 控制间距 */
+}
+
+.recipe-list.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.recipe-list.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.recipe-item {
+  margin-bottom: 24rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.recipe-item-hover {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+.recipe-cover {
+  width: 100%;
+  height: 250rpx;
+}
+
+.recipe-list.grid-cols-3 .recipe-cover {
+  height: 180rpx;
+}
+
+.recipe-info {
+  padding: 20rpx;
+}
+
+.recipe-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 12rpx;
+}
+
+.recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.recipe-tag {
+  background-color: #f0f0f0;
+  color: #555;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+  margin-right: 10rpx;
+}

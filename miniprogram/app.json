@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/kitchen/kitchen",
+    "pages/management/management",
+    "pages/add-recipe/add-recipe",
+    "pages/select-food/select-food",
+    "pages/recipe-detail/recipe-detail"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F6F6F6",
+    "navigationBarTitleText": "家庭菜谱",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/kitchen/kitchen",
+        "text": "我的厨房",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/management/management",
+        "text": "管理",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,33 @@
+<view class="page-container">
+  <view class="user-section">
+    <image class="avatar" src="/images/icons/avatar.png"></image>
+    <text class="nickname">微信用户</text>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-row">
+      <view class="menu-item" bindtap="showDevelopingToast">
+        <image class="menu-icon" src="/images/icons/setting.svg"></image>
+        <text>厨房管理</text>
+      </view>
+      <view class="menu-item" bindtap="showDevelopingToast">
+        <image class="menu-icon" src="/images/icons/share.svg"></image>
+        <text>邀请成员</text>
+      </view>
+    </view>
+    <view class="menu-row">
+      <view class="menu-item-3" bindtap="showDevelopingToast">
+        <image class="menu-icon" src="/images/icons/question.svg"></image>
+        <text>问题反馈</text>
+      </view>
+      <view class="menu-item-3" bindtap="showDevelopingToast">
+        <image class="menu-icon" src="/images/icons/share.svg"></image>
+        <text>推荐给朋友</text>
+      </view>
+      <view class="menu-item-3" bindtap="showDevelopingToast">
+        <image class="menu-icon" src="/images/icons/customer-service.svg"></image>
+        <text>支持一下</text>
+      </view>
+    </view>
+  </view>
+</view>
